@@ -736,6 +736,9 @@ class CoverageConverter:
             end = max(rec.tstart, rec.tend)
             assert (end - start) == query_arr.shape[0]
             assert (end - start) == qual_arr.shape[0]
+
+            query_arr = query_arr[np.where(query_arr < 8)]
+            qual_arr = qual_arr[np.where(query_arr < 8)]
             # eliminate low qual coverage
             addition = np.ones(shape=query_arr.shape[0])
             addition[np.where(qual_arr < self.qt)] = 0
